@@ -22,14 +22,23 @@ uint32_t ui_utf8_next(const char **cursor) {
     return value;
 }
 
+static int glyph_scale(int scale) {
+#ifdef TANK_SZPI
+    return scale > 2 ? 2 : scale;
+#else
+    return scale;
+#endif
+}
+
 int ui_text_advance(uint32_t codepoint, int scale) {
+    scale = glyph_scale(scale);
     return codepoint < 0x80 ? 6 * scale : (scale == 1 ? 12 : 9 * scale) + scale;
 }
 
 int ui_text_width(const char *text, int scale) {
     int width = 0;
     while (*text) width += ui_text_advance(ui_utf8_next(&text), scale);
-    return width ? width - scale : 0;
+    return width ? width - glyph_scale(scale) : 0;
 }
 
 size_t ui_text_fit_bytes(const char *text, int width, int scale, size_t max_bytes) {
@@ -39,7 +48,7 @@ size_t ui_text_fit_bytes(const char *text, int width, int scale, size_t max_byte
     while (*cursor) {
         uint32_t codepoint = ui_utf8_next(&cursor);
         int advance = ui_text_advance(codepoint, scale);
-        if (used + advance - scale > width || (size_t)(cursor - text) > max_bytes) break;
+        if (used + advance - glyph_scale(scale) > width || (size_t)(cursor - text) > max_bytes) break;
         used += advance;
         bytes = (size_t)(cursor - text);
     }

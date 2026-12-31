@@ -13,6 +13,7 @@ def check(condition, reason):
 
 def width(text, scale):
     # Mirror ui_text_advance and ui_text_width (common/ui_text.c).
+    scale = min(scale, 2)
     return sum(6 * scale if ord(c) < 128 else (12 if scale == 1 else 9 * scale) + scale
                for c in text) - (scale if text else 0)
 

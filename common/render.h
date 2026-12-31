@@ -1442,7 +1442,11 @@ int render_ms_down(void);
 #if TANK_WORN
 #define SET_NAV_Y     368
 #else
+#ifdef TANK_SZPI
+#define SET_NAV_Y     292   /* 12px version line below the 44-unit buttons */
+#else
 #define SET_NAV_Y     298
+#endif
 #endif
 #define SET_VER_Y     (SET_NAV_Y + 56)
 /* the tile row (0.4.2): two 40 px tiles across the label column and the segments' span, 12 apart - ROTATION (the

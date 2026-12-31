@@ -13382,7 +13382,9 @@ static const uint8_t *glyph(char ch) {
 static void draw_text_native(ctx_t *c, int x, int y, int scale, uint32_t rgb, const char *text, bool uppercase) {
     ctx_t native = ctx_native(c);
     src_t colour = src_color(rgb, c->dim);
-    int target_size = scale == 1 ? 8 : 6 * scale;
+    /* Use each bitmap at its native size. A 12->18 nearest-neighbour
+       stretch used to alternate one- and two-pixel stems in the titles. */
+    const int target_size = scale == 1 ? 8 : 12;
     int top = (int)floorf((y + c->screen_offset_y) * (2.0f / 3)) - (target_size - 7 * scale * 2 / 3) / 2;
     while (*text) {
         uint32_t codepoint = ui_utf8_next(&text);
@@ -13393,13 +13395,13 @@ static void draw_text_native(ctx_t *c, int x, int y, int scale, uint32_t rgb, co
         if (!small) small = ui_zh_find('?')->small;
         const int source_size = scale == 1 || !character ? 8 : 12;
         int left = (int)floorf((x + c->screen_offset_x) * (2.0f / 3));
-        for (int row = 0; row < target_size; row++) {
-            int source_y = row * source_size / target_size;
-            uint16_t bits = source_size == 8 ? small[source_y] : character->large[source_y];
-            for (int column = 0; column < target_size; column++) {
-                int source_x = column * source_size / target_size;
-                if (bits & (1u << (source_size - 1 - source_x))) {
-                    span(&native, left + column, left + column, top + row, &colour, 255);
+        int inset = (target_size - source_size) / 2;
+        left += inset;
+        for (int row = 0; row < source_size; row++) {
+            uint16_t bits = source_size == 8 ? small[row] : character->large[row];
+            for (int column = 0; column < source_size; column++) {
+                if (bits & (1u << (source_size - 1 - column))) {
+                    span(&native, left + column, left + column, top + inset + row, &colour, 255);
                 }
             }
         }
@@ -17809,9 +17811,21 @@ static void set_gfx_icon(ctx_t *c, int x, int cy, int level, uint32_t rgb) {
 }
 static void set_tile_box(ctx_t *c, int which, bool on, const char *what, const char *word) {
     int x, y, w, h; render_settings_box(which, &x, &y, &w, &h);
+#ifdef TANK_SZPI
+    if (which == SET_BOX_TILE) on = !on;  /* "auto rotate" is enabled when unlocked */
+#endif
     button(c, x, y, w, h, on ? MSP_TEAL : 0x1c2f36, on ? MSP_TEAL : MSP_DIM, "", 2);
+#ifdef TANK_SZPI
+    /* One baseline for label and value, same 12px face as the settings rows. */
+    const int baseline = y + (h - 14) / 2;
+    if (which == SET_BOX_TILE) word = on ? "ON" : "OFF";
+    draw_text(c, x + 48, baseline, 2, on ? MSP_INK : MSP_TEAL, what);
+    int right = which == SET_BOX_GFX ? 34 : 14;
+    draw_text(c, x + w - right - text_w(word, 2), baseline, 2, on ? MSP_INK : 0xffffff, word);
+#else
     draw_text_8px(c, x + 50, y + 6, on ? MSP_INK : MSP_QUIET, what);
     draw_text(c, x + 50, y + 18, 2, on ? MSP_INK : 0xffffff, word);
+#endif
 }
 static void set_tiles(ctx_t *c, const tank_t *t) {
     const int lv = render_gfx_level(), y = SET_SEG_Y(SET_ROW5_Y);
@@ -17892,8 +17906,7 @@ void render_settings(const tank_t *t, uint16_t *fb, int stride, int bright_pct, 
     /* 2026-09-29: the release number first ("V0.2.0 ALPHA"), the build id after it */
     char ver[64]; snprintf(ver, sizeof ver, "版本%s %s 构建%s", PT_RELEASE, ui_zh_label(PT_RELEASE_STAGE), version_port_string());
 #ifdef TANK_SZPI
-    /* Fit all eight native rows under the three navigation icons on the 240px LCD. */
-    draw_text_8px(&c, (PAGE_W - text_w(ver, 1)) / 2, PAGE_H - 13, MSP_QUIET, ver);
+    draw_text(&c, (PAGE_W - text_w(ver, 2)) / 2, PAGE_H - 17, 2, MSP_QUIET, ver);
 #elif TANK_WORN                                    /* the watch: centred under the foot, between the lower corners */
     draw_text_8px(&c, (PAGE_W - text_w(ver, 1)) / 2, SET_VER_Y, MSP_DIM, ver);
 #else
