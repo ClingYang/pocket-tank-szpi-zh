@@ -27,7 +27,7 @@ SOMETHING NEW: ITS BODY COLOR	新的身体颜色
 SOMETHING NEW: ITS MARKINGS	新的花纹
 NEXT	下一步
 ROLL	随机
-SWAP	换色
+SWAP	交换
 LOCK	锁定
 SEND BACK	移至后方
 BRING FORWARD	移至前方
@@ -645,3 +645,494 @@ too big	固件过大
 canceled	已取消
 no radio	无线功能不可用
 ABC	字母
+fry	鱼苗
+juv	幼鱼
+adult	成鱼
+elder	老鱼
+CLASSIC	经典
+SLENDER	纤长
+BULBOUS	圆润
+VEIL	飘逸长鳍
+SAIL	高帆鳍
+MASK	面罩
+EYE BAND	眼带
+SOLID	纯色
+seek_food	寻找食物
+flee_shadow	躲避阴影
+visit_bubbles	靠近气泡
+follow_friend	跟随伙伴
+explore	探索
+rest	休息
+dart_play	嬉戏
+inspect_reef	探索礁石
+REEF	珊瑚礁
+DUSK	暮色
+arrived	初来乍到
+first meal from you	第一次亲手喂食
+first hold-approach	第一次靠近手指
+first dart	第一次嬉戏
+first bubbles	第一次探索气泡
+first follow	第一次跟随伙伴
+reached juv	长成幼鱼
+reached adult	长成成鱼
+reached elder	步入老年
+first rest in the seagrass	第一次在水草间休息
+a pair	两鱼相伴
+a trio	三鱼同游
+a quartet	四鱼同行
+a quintet	五鱼成群
+first full night's sleep	第一次整夜安眠
+first play session	第一次陪伴嬉戏
+the tank changed someone	性格因鱼缸而改变
+first feeding	第一次投食
+first trimming	第一次修剪水草
+first glass cleaning	第一次擦净玻璃
+a school of ten shrimp	十只虾的大家庭
+first visit to the reef	第一次探索礁石
+first mutation	第一次出现新特征
+first fish sold	第一次出售鱼儿
+first seahorse feeding	第一次喂海马
+first sand dollar dug up	第一次挖到沙币
+%.1f INCHES	%.1f英寸
+%d DAY	%d天
+%d DAY WITH YOU	已陪伴你%d天
+%d DAYS	%d天
+%d DAYS WITH YOU	已陪伴你%d天
+%d HITCH	停靠%d次
+%d HITCHES	停靠%d次
+%d HOUR	%d小时
+%d HOURS	%d小时
+%d MORE PELLET	还需%d粒饲料
+%d MORE PELLETS	还需%d粒饲料
+%d NETWORK SAVED	已存%d个网络
+%d NETWORKS SAVED	已存%d个网络
+%d PELLET EATEN	已吃掉%d粒饲料
+%d PELLET SNAPPED	已吃掉%d粒饲料
+%d PELLETS EATEN	已吃掉%d粒饲料
+%d PELLETS SNAPPED	已吃掉%d粒饲料
+%d SPOT	%d处
+%d SPOTS	%d处
+%d, %d FROM YOU	共%d，你送了%d
+%s CAN'T COME IN YET	%s暂时不能入住
+%s CAN'T LIVE HERE	%s无法入住
+%s IS BEING GIVEN	正在赠送%s
+%s IS WAITING	%s在等候
+%s THEME	%s主题
+%s WAITS	%s在等待
+%s WAITS IN THE BOWL	%s在旅行缸等候
+%s WAITS ON THE SHELF	%s在架上等候
+%u VISIT	到访%u次
+%u VISITS	到访%u次
+* HIDDEN	* 已隐藏
+A COLOR FOR %s	为%s选颜色
+A HUNGRY SHOAL IN DARK WATER. TAP TO DROP MEAT.	暗水中的饥饿鱼群。点击投肉。
+A TOOL TO CHOOSE THE TWO	可用它来选定
+A-M	A-M
+ACCENT	点缀色
+ADD A NETWORK	添加网络
+ADDING A NETWORK NEEDS THE CABLE IN	添加网络前请接电源
+AGE	年龄
+ALL SAND DOLLARS TOO	沙币也会全部清空
+ALL TANKS ARE ERASED	将删除全部鱼缸
+ALSO FORGET WI-FI	同时清除无线网络
+AMBER	琥珀色
+AN EXPERIMENTAL TANK,	实验性鱼缸，
+AN OLD WOODEN SHIP	一艘古老的木船
+AND %s TO COME HOME	和%s回家
+AND COMES BACK BY ITSELF	随后自动恢复
+ARE YOU SURE?	确定吗？
+AS IT GROWS UP	随着它长大
+BEHIND CASTLE	城堡后方
+BEHIND CORAL	珊瑚后方
+BEHIND PUMPKIN	南瓜后方
+BEHIND REEF CLUSTER	礁石群后方
+BEHIND SWORD PLANT	剑草后方
+BEHIND THE CASTLE	城堡后方
+BEHIND THE CORAL	珊瑚后方
+BEHIND THE PUMPKIN	南瓜后方
+BEHIND THE REEF CLUSTER	礁石群后方
+BEHIND THE SEAGRASS	海草后方
+BEHIND THE SWORD PLANT	剑草后方
+BEHIND THE VOLCANO	火山后方
+BEHIND VOLCANO	火山后方
+BLUBBER	脂水母
+BLUE	蓝色
+BUILD	构建
+CAN'T MOVE RIGHT NOW	现在无法移动
+CHANGE, AND MAY START OVER.	可能变化或重置。
+COULD NOT ERASE	清除失败
+CRAB	螃蟹
+CREW ONLY	仅限成员
+DEEP	深色
+DID NOT TAKE THE PASSWORD	密码未通过
+DO NOT UNPLUG	请勿拔线
+DOUBLE TAP BOOT	双击启动键
+DOWN INTO MURKY WATER	深入浑浊的水中
+EMBERS	余烬
+EMPTY	空
+ERASE EVERYTHING	清除全部
+ERASE EVERYTHING?	清除全部？
+ERASING	清除中
+EVERYONE.	所有人开放。
+FAR WATERS	远方水域
+FISH	鱼
+FISH ARE QUIET AT NIGHT	鱼儿夜间很安静
+FIVE CRITTERS IS THE MOST	最多养五只小生物
+FOR NOW IT'S FOR	目前仅向
+FORGET	忘记
+FROM 	来自
+FROM NEXT DOOR	来自邻居
+GET IT AGAIN FOR FREE	可免费重新获取
+GLOWING CHIMNEYS	发光的烟囱
+GLOWING JELLIES DRIFTING IN THE DARK. NOTHING TO DO BUT WATCH.	水母在黑暗中发光漂浮，静静欣赏即可。
+GOT %d SAND DOLLARS	收到%d枚沙币
+GRAPHICS	画面
+GRAZES THE GLASS CLEAN	清理缸壁上的藻类
+HATCHERY CREW MEMBERS	孵化室成员
+HIGH	高
+HOLD THE BUTTON 3 SECONDS	长按按键三秒
+HOLD TO ERASE	长按清除
+HOLDING A BLADE	抓住草叶
+HOLDING A LEAF	抓住叶片
+HOLDING THE CASTLE	抓住城堡
+HOLDING THE CORAL	抓住珊瑚
+HOLDING THE REEF	抓住礁石
+HOLDING THE SAND	抓住沙地
+HOLDING THE VOLCANO	抓住火山
+HOT PINK	亮粉色
+HOT VENTS IN THE DARK,	黑暗中的热泉，
+HUNDREDS OF TINY FISH MOVING AS ONE. TAP, DRAG OR FEED.	数百条小鱼同步游动。可点击、拖动或投食。
+ICE BLUE	冰蓝色
+IN FRONT OF CASTLE	城堡前方
+IN FRONT OF CORAL	珊瑚前方
+IN FRONT OF PUMPKIN	南瓜前方
+IN FRONT OF REEF CLUSTER	礁石群前方
+IN FRONT OF SWORD PLANT	剑草前方
+IN FRONT OF THE CASTLE	城堡前方
+IN FRONT OF THE CORAL	珊瑚前方
+IN FRONT OF THE PUMPKIN	南瓜前方
+IN FRONT OF THE REEF CLUSTER	礁石群前方
+IN FRONT OF THE SWORD PLANT	剑草前方
+IN FRONT OF THE VOLCANO	火山前方
+IN FRONT OF VOLCANO	火山前方
+IN THE	在
+IN THE BOWL	在旅行缸里
+IN THE TOOLBOX	在工具箱里
+IS IN RANGE	已进入范围
+IS NOW A JUVENILE	已长成幼鱼
+IS NOW AN ADULT	已长成成鱼
+IS NOW AN ELDER	已步入老年
+IT COMES LATER TO	后续将向
+IT WAITS ...	正在等待…
+IT WAITS ON THE SHELF	正在架上等待
+IT WAITS THERE UNTIL YOU	它会在那里等你
+ITS CARD HOLDS THE TOOLS	工具在它的卡片里
+ITS MARKINGS COME IN	花纹逐渐显现
+JELLIES	水母
+JELLY TANK	水母缸
+KEEP HOLDING	继续按住
+LAST USED	上次使用
+LET GO TO STOP	松手停止
+LET IN	让它入住
+LET IT INTO A TANK	让它住进鱼缸
+LET IT INTO THIS TANK?	让它住进这个缸？
+LIGHT ON TO NAME THE FRY	开灯后为鱼苗取名
+LIGHT ON TO NAME THIS FRY	开灯后为鱼苗取名
+LOW	低
+MAGENTA	品红色
+MAKE A NEW ONE ANY TIME	随时可以新建
+MANGROVES	红树林
+MEDIUM	中
+MINNOWS	小鱼群
+MOON JELLY	海月水母
+MOON WHITE	月白色
+MOONLIGHT	月光
+MY TANK	我的鱼缸
+N-Z	N-Z
+NAME THIS FRY FIRST	先给鱼苗取名
+NAME YOUR %s	为%s取名
+NEON GREEN	荧光绿
+NEXT DOOR	隔壁
+NO NETWORK SAVED	尚未保存网络
+NO SAVED NETWORK	没有已存网络
+NOBODY TOOK THEM	无人接收
+NOT ENOUGH SAND DOLLARS	沙币不足
+NOTHING WAS CHANGED	未作任何更改
+NOTHING WAS SENT	未发送
+NOW TURN THE TANK UPSIDE DOWN.	现在请把鱼缸倒过来。
+OK?	确定？
+ON PATREON	在Patreon上
+ON YOUR TANK.	在你的鱼缸上。
+ONE MOMENT	请稍候
+ONLY USE IT ONE WAY UP?	只用一个方向？
+OTHER TANKS ARE KEPT	其他鱼缸会保留
+PAIR THEM	配对
+PARENTS OF YOUR NEXT FRY	下一条鱼苗的双亲
+PATREON.COM/STRATOBUILDS	PATREON.COM/STRATOBUILDS
+PICK A THEME	选择主题
+PIRANHA	食人鱼
+PIRANHA TANK	食人鱼缸
+PIRANHAS	食人鱼
+PLACE THE CASTLE	放置城堡
+PLACE THE CORAL	放置珊瑚
+PLACE THE PUMPKIN	放置南瓜
+PLACE THE REEF CLUSTER	放置礁石群
+PLACE THE SWORD PLANT	放置剑草
+PLACE THE VOLCANO	放置火山
+PLUG IN FIRST	请先接电源
+PUT %s	将%s放入
+QUALITY	画质
+QUIET	安静
+RENAME YOUR %s	为%s改名
+RESET THIS TANK	重置本缸
+RESET THIS TANK?	重置本缸？
+RESTING ON THE SEABED	在海底休息
+SAND DOLLARS ARE KEPT	保留沙币
+SAVED FOR BOTH WAYS UP	已保存两个方向
+SAVED FOR ONE WAY UP	已保存一个方向
+SAVED FOR ONE WAY UP ONLY	仅保存一个方向
+SEA NETTLE	海荨麻水母
+SELECTIVE BREEDING	选育
+SEND	发送
+SEND SAND DOLLARS TO	赠送沙币给
+SEND SAND DOLLARS?	赠送沙币？
+SENDING %d SAND DOLLARS	正在送出%d枚沙币
+SENT %d SAND DOLLARS	已送出%d枚沙币
+SHELVE ONE TO MAKE ROOM	先收纳一条腾出空间
+SHELVED %d DAY	已收纳%d天
+SHELVED %d DAYS	已收纳%d天
+SIZE	大小
+SKIP	跳过
+SPONGE UNDER A FISH'S CARD.	鱼卡下方的海绵。
+SPONGE WIPES, SCISSORS TRIM	海绵擦洗，剪刀修剪
+START OVER?	重新开始？
+STARTER	初始
+STARTER FISH	初始鱼
+STILL BEING BUILT.	仍在开发中。
+STILL BEING BUILT. IT MAY	仍在开发中，内容
+STILL SENDING THE LAST ONE	上次发送尚未完成
+SUNKEN SHIP	沉船
+SUNSET	日落
+SUPPORT!	支持！
+SWIPE A NUMBER UP OR DOWN	上下滑动调整数字
+TANGLED ROOTS REACHING	盘根错节，向下延伸
+TANK NEXT DOOR	隔壁鱼缸
+TAP AGAIN TO SELL FOR %d	再点一次售出，得%d
+TAP ANYWHERE TO CLOSE	点击任意位置关闭
+TAP HERE TO LET IT IN	点击此处让它入住
+TAP THE FIRST FISH	点击第一条鱼
+TAP THE SECOND FISH	点击第二条鱼
+TEAL	青绿色
+THANK YOU FOR YOUR	感谢你的
+THAT DID NOT WORK. TRY AGAIN	操作失败，请重试
+THAT FISH IS VISITING	这条鱼正在做客
+THE BOWL HAS %s	旅行缸里有%s
+THE COIN SENDS SAND DOLLARS	点硬币赠送沙币
+THE CROSSES COME BACK.	十字标记会再次出现。
+THE DOOR CLOSED	入口已关闭
+THE FISH SWIM BEHIND IT	鱼从它后面游过
+THE FISH SWIM IN FRONT OF IT	鱼从它前面游过
+THE LAST TWO FISH STAY	至少保留两条鱼
+THE NEXT FRY IS THEIRS	下一条鱼苗由它们繁育
+THE TANK IS FULL - A FRY NEEDS ROOM	缸满了，鱼苗需要空间
+THE TANK PAUSES FOR A MOMENT	鱼缸将短暂停顿
+THE TANK WILL RESTART	鱼缸将重启
+THE THEME STAYS WITH	主题会一直伴随
+THE TRAVEL BOWL	旅行缸
+THEIR FRY COMES NEXT	下一条是它们的鱼苗
+THEIR FRY ONCE %s GROWS UP	等%s长大后再繁育
+THEIR TANK HAS TOO MANY	对方缸里数量已达上限
+THEN TAP GO.	然后点击开始。
+THEY COULD NOT TAKE THEM	对方无法接收
+THEY HAVE THEM NOW	对方已收到
+THEY KEEP THEM	归对方所有
+THEY WAIT ...	正在等待…
+THEY WAIT ON THE SHELF	正在架上等待
+THIS CANNOT BE UNDONE	此操作无法撤销
+THIS NEEDS THE CABLE IN	请先接上电源
+THIS TANK AND ITS %s	本缸及其中的%s
+THIS TANK AND ITS JELLIES	本缸及其中的水母
+THIS TANK FOR GOOD.	这个鱼缸。
+THIS TANK IS FULL	本缸已满
+THREE NETWORKS SAVED	已保存三个网络
+TO COME HOME	回家
+TO GROW UP	长大
+TO RETURN HERE.	回到这里。
+TO THE	到
+TOUCH CALIBRATION SAVED.	已保存触摸校准。
+TOUCH LOCK IS NOW ACTIVE	触摸已锁定
+TRAVEL BOWL	旅行缸
+TRAVEL BOWL?	旅行缸？
+TRY AGAIN SOON	请稍后重试
+TURN IT OVER	翻转设备
+TURN THE WATCH AROUND	转动手表
+UNDER AN HOUR	不足一小时
+UNPAIR	取消配对
+UNTIL THIS READS RIGHT.	直到文字方向正确。
+UPGRADES	升级
+VIGNETTE	暗角
+VIOLET	紫罗兰色
+WAITING FOR %s	等待%s
+WAITING FOR %s TO GROW UP	等待%s长大
+WAITING FOR THEM TO COME HOME	等待它们回家
+WAITING IN	等候地点
+WAKING THE TANK	正在唤醒鱼缸
+WHITE	白色
+WI-FI	Wi-Fi
+WI-FI IS KEPT	保留无线网络
+WI-FI WILL BE FORGOTTEN	将清除无线网络
+WILL BE FORGOTTEN TO MAKE ROOM	将被移除以腾出空间
+WIPE THE GLASS WITH THE	请用海绵擦拭缸壁
+YOU CAN TRY AGAIN	你可以再次尝试
+YOU HAVE	你有
+YOU HAVE ONLY %d	你只有%d枚
+YOU WILL HAVE %d LEFT	将剩余%d枚
+YOUR %d CAME BACK	你的%d枚已退回
+YOUR TANKS ARE SAFE	鱼缸数据安全
+a sextet	六鱼同游
+EVOLVE	进化
+BABY	幼体
+YOUNG	幼年
+OCTOPUS	章鱼
+DIGGING IN THE SAND	正在掘沙
+JETTING AWAY	喷水游走
+IN THE CASTLE	在城堡里
+IN THE CAVE	在洞穴里
+HIDING IN PLAIN SIGHT	正在伪装
+PARAGON	典范
+ ON THE SHELF	已收纳
+NONE OF THESE?	都不喜欢？
+%s WILL BE OFFERED	稍后会为%s
+NEW ONES LATER	提供新选择
+NONE	无
+CHOOSE ONE	请选择
+%s IS READY TO EVOLVE	%s可以进化了
+KEEP THE %s?	保留%s？
+%s WILL WEAR IT	%s将换上它
+LATER	稍后
+KEEP THIS	保留
+TAP ONE	点选一个
+TO TRY IT ON	试试看
+TAP A SHELL	点一个贝壳
+THEIR TANK NEEDS AN UPDATE	对方鱼缸需要更新
+SWAP %s?	交换%s？
+%s IS VISITING	%s正在做客
+SWAP WHEN IT IS HOME	等它回家再交换
+SWAP FOR ONE OF THEIRS	换对方的一条鱼
+THEY PICKED %s	对方选择了%s
+A SWAP FOR YOUR TANK	收到交换请求
+SEND WHICH FISH?	送哪条鱼？
+THE SWAP	交换
+SWAP?	交换吗？
+PICK ONE OF YOURS	选一条自己的鱼
+TO SEND BACK	送给对方
+PICK	选择
+YOURS	你的
+THEIRS	对方的
+%s GOES, %s COMES	送出%s，换回%s
+HERE THEY GO	出发了
+%s IS THEIRS NOW	%s已归对方
+%s IS YOURS	%s归你了
+THEY CALLED IT OFF	对方已取消
+NOT RIGHT NOW	暂时不行
+THEY ASKED FIRST	对方先发起了请求
+THE SWAP DID NOT FINISH	交换未完成
+%s CAME BACK	%s回来了
+THE SWAP DID NOT HAPPEN	交换未成功
+%s IS STILL YOURS	%s仍属于你
+SWAPPED	已交换
+PARAGON - %s	典范 - %s
+SOMETHING IS HAPPENING	有变化了
+THE RADIO CHIP NEEDS	无线芯片需要更新
+ITS UPDATE. LEAVE THE	请保持鱼缸运行
+TANK SWIMMING A FEW	等待几分钟后
+MINUTES, THEN TRY AGAIN.	再试一次。
+OLDER VERSION	旧版本
+TO LINK PROPERLY	才能正常连接
+IS READY TO EVOLVE	可以进化了
+IS NOW A PARAGON	已成为典范
+THANK YOU FOR YOUR SUPPORT	感谢你的支持
+PRESS BOOT TWICE	连按两次启动键
+TO RETURN TO TANKS.	返回鱼缸列表。
+YOU HAVE 	你有
+FISH LAB	鱼类实验室
+DESIGN A FRY OF YOUR OWN	设计自己的鱼苗
+AND POUR IT INTO THE TANK	再把它放进鱼缸
+WAIT	等待
+YOUR TANK IS FULL	你的鱼缸已满
+A FRY 	一条鱼苗
+EACH FRY 	每条鱼苗
+EACH FRY	每条鱼苗
+UPGRADE	升级
+GO	开始
+TAP THE SIDE BUTTON TO UNLOCK	按侧键解锁
+TAP THE SIDE BUTTON	按侧键
+TO UNLOCK.	即可解锁。
+THE LAB	实验室
+FROM %s,	来自%s，
+POUR IT IN	放入缸中
+TANK FULL	鱼缸已满
+LIGHT ON FIRST	请先开灯
+WELCOME FRY FIRST	先迎接鱼苗
+NEEDS	需要
+LONG	长
+SHORT	短
+TALL	高
+, LONG	，长
+, SHORT	，短
+%s YOUR %s	%s你的%s
+NAME YOUR FRY	给鱼苗取名
+%d HOUR%s	%d小时%s
+%d DAY%s	%d天%s
+THE FISH LAB	鱼类实验室
+IT WILL GROW INTO	长大后会变成
+HIDDEN	隐藏
+A SURPRISE	惊喜
+%s FOR %s	%s给%s
+A BODY	体型
+YOUR FRY	你的鱼苗
+THE SECOND FISH	第二条鱼
+THE FIRST FISH	第一条鱼
+UNDO	撤销
+DRAG TO STRETCH. OR PICK ONE:	拖动拉伸或选择体型
+DRAG A FIN. OR PICK A SET:	拖动鱼鳍或选择组合
+COLORS FOR %s	为%s配色
+EVOLVED	已进化
+ITS FORM	它的体型
+A STARTER FISH:	初始鱼
+ITS OWN	自己的
+A STONE GATE AND TWO TURRETS	一座石门和两座角楼
+WITH A DEN FOR A CRAB	还有螃蟹的小窝
+STARTS SMALL AND GROWS UP,	从小慢慢长大
+FINDS SAND DOLLARS, HIDES	会找沙币，也会躲藏
+FESTIVE TREE	节日树
+ITS LIGHTS TWINKLE AND GLOW	树上彩灯闪烁
+FOR DECEMBER, YOURS TO KEEP	十二月限定，永久保留
+TALLER TOWERS, WITH LIGHTS	高塔上的灯火
+THAT GLOW IN THE DARK	在黑暗中发光
+TWO MORE TOWERS, AND TORCHES	新增两座塔楼
+BY THE GATE	门边还有火把
+%d NETWORK%s SAVED	已存%d个网络%s
+THE RADIO CHIP NEEDS ITS UPDATE.	无线芯片需要更新。
+LEAVE THE TANK SWIMMING A FEW	请保持鱼缸运行几分钟，
+ALL THREE THEMES ARE INSTALLED.	三个主题均已安装。
+MINNOW TANK	小鱼群缸
+GLOW LURE	发光诱饵
+CROWN HUMP	额冠
+WHISKERS	胡须
+HORN	独角
+SWORD TAIL	剑尾
+TAIL THREADS	丝尾
+BANNER FIN	旗鳍
+FEELERS	触须
+BACK SPINES	背刺
+BIG EYES	大眼
+NEON STRIPE	霓虹纹
+BELLY LIGHTS	腹灯
+BUMPY CAP	瘤冠
+BIG LIPS	厚唇
+GILL PLUMES	羽鳃
+SPIKES	尖刺
+ARMOR	护甲
+EYE TUFTS	眼簇
+FINLETS	小鳍

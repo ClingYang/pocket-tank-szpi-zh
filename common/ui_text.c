@@ -55,6 +55,25 @@ void ui_text_copy(char *destination, size_t capacity, const char *source) {
 
 const char *ui_zh_label(const char *label) {
     static const struct { const char *english; const char *chinese; } labels[] = {
+        {"GLOW LURE", "发光诱饵"},
+        {"CROWN HUMP", "额冠"},
+        {"WHISKERS", "胡须"},
+        {"HORN", "独角"},
+        {"SWORD TAIL", "剑尾"},
+        {"TAIL THREADS", "丝尾"},
+        {"BANNER FIN", "旗鳍"},
+        {"FEELERS", "触须"},
+        {"BACK SPINES", "背刺"},
+        {"BIG EYES", "大眼"},
+        {"NEON STRIPE", "霓虹纹"},
+        {"BELLY LIGHTS", "腹灯"},
+        {"BUMPY CAP", "瘤冠"},
+        {"BIG LIPS", "厚唇"},
+        {"GILL PLUMES", "羽鳃"},
+        {"SPIKES", "尖刺"},
+        {"ARMOR", "护甲"},
+        {"EYE TUFTS", "眼簇"},
+        {"FINLETS", "小鳍"},
         {"alpha", "测试版"},
         {"A LEAF", "叶片"}, {"A BLADE", "草叶"}, {"THE CASTLE", "城堡"},
         {"THE CORAL", "珊瑚"}, {"THE VOLCANO", "火山"}, {"THE REEF", "礁石"}, {"THE SAND", "沙地"},
@@ -98,3 +117,16 @@ void ui_zh_tank_name(char *out, size_t capacity, const char *name) {
     }
     ui_text_copy(out, capacity, name);
 }
+
+#ifdef TANK_SZPI
+const uint8_t *ui_zh_small(uint32_t codepoint) {
+    size_t lo = 0, hi = ui_small_count;
+    while (lo < hi) {
+        size_t mid = lo + (hi - lo) / 2;
+        if (ui_small_glyphs[mid].codepoint < codepoint) lo = mid + 1;
+        else hi = mid;
+    }
+    return lo < ui_small_count && ui_small_glyphs[lo].codepoint == codepoint
+        ? ui_small_glyphs[lo].rows : NULL;
+}
+#endif

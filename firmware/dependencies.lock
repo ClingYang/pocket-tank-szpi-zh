@@ -81,6 +81,6 @@ direct_dependencies:
 - espressif/esp_lcd_touch_cst816s
 - espressif/esp_lcd_touch_ft5x06
 - idf
-manifest_hash: 831061faab999830d32fc2a02f351cc4fc461c6b5965c824592947cd52dcb024
+manifest_hash: 319db50d8e7b3ffbeb2efee1fc764debf0da60b6bc8ea7c12d408c053155a8b6
 target: esp32s3
 version: 3.0.0

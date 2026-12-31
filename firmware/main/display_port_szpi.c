@@ -1,6 +1,7 @@
-/* LCKFB ST7789 landscape output. Preserve the upstream 448x368 world. */
+/* LCKFB ST7789 landscape output. Sample the 480x360 world on the 320x240 panel. */
 #include "display_port.h"
 #include "board_szpi.h"
+#include "blackbox.h"
 #include "tank.h"
 #include "driver/spi_master.h"
 #include "driver/ledc.h"
@@ -77,6 +78,7 @@ bool display_szpi_configure(int spi_mode, int clock_mhz) {
 
 bool display_port_init(void) {
     if (!board_szpi_init()) return false;
+    blackbox_boot_board(1);  /* PCA9557 acknowledged both initialization writes. */
     gpio_hold_dis(SZPI_LCD_BACKLIGHT);
     gpio_hold_dis(SZPI_LCD_MOSI);
     gpio_hold_dis(SZPI_LCD_SCLK);
@@ -171,6 +173,7 @@ void display_port_wake(void) {
     ESP_ERROR_CHECK(esp_lcd_panel_disp_on_off(panel, true));
     awake = true; first_frame = true;
 }
+uint8_t board_es7210_addr(void) { return 0x41; }  /* SZPI strap, probed by codec_port_mic_adc_down */
 bool board_is_v2(void) { return false; }
 void board_sd_select(bool on) { (void)on; }
 void display_port_set_inverted(bool inverted) { s_quarter = inverted ? 2 : 0; }
@@ -210,3 +213,10 @@ void display_port_panel_to_tank(int px, int py, float *tx, float *ty) {
     *ty = py * (float)(TANK_H - 1) / (SZPI_LCD_HEIGHT - 1);
 }
 
+
+/* No AXP2101 rail or register 0x90 on SZPI. The backlight is driven by PWM. */
+bool display_port_panel_power_check(void) { return false; }
+uint32_t display_port_panel_heals(void) { return 0; }
+int display_port_boot_reg90(void) { return -1; }
+bool display_port_panel_up(void) { return panel && awake; }
+void display_port_panel_rail_test_off(void) {}

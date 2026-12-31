@@ -1,6 +1,7 @@
 """Apply the Chinese UI catalog and generate the embedded Fusion Pixel subset."""
 from pathlib import Path
 import argparse
+import json
 import os
 import re
 import tempfile
@@ -8,9 +9,8 @@ import urllib.request
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
-UI_FILES = ["render.c", "setup.c", "update.c", "advanced.c", "notice.c", "boot_show.c", "backgrounds.c", "progression.c", "battery.c", "../firmware/main/main.c"]
+UI_FILES = ["render.c", "setup.c", "update.c", "advanced.c", "notice.c", "boot_show.c", "backgrounds.c", "progression.c", "battery.c"]
 TOKENS = re.compile(r'"(?:\\.|[^"\\])*"|//[^\n]*|/\*[\s\S]*?\*/')
-TABLES = re.compile(r'\b(?:STAGE_NAMES|SHAPE_NAMES|FINS_NAMES|PATTERN_NAMES|GENE_NAMES|GOAL_NAMES|MS_NAMES|TMS_NAMES)\[')
 
 
 def catalog():
@@ -20,44 +20,75 @@ def catalog():
         conversions = r"%(?:[-+ #0]*\d*(?:\.\d+)?[hlzjtL]*[diuoxXfFeEgGcs]|%)"
         if re.findall(conversions, english) != re.findall(conversions, chinese):
             raise ValueError(f"Printf arguments changed in {english!r}")
+        if not english or english in pairs:
+            raise ValueError(f"Duplicate or empty key: {english!r}")
         pairs[english] = chinese
     return pairs
 
 
-def apply_catalog(pairs):
-    for name in UI_FILES:
-        file = ROOT / "common" / name
-        source = file.read_text(encoding="utf-8")
-        file_pairs = pairs
-        if name == "../firmware/main/main.c":
-            file_pairs = {key: value for key, value in pairs.items() if key.startswith(("FISH TANK", "FISH THAT", "MORE KINDS"))}
-        def replace(match):
-            token = match[0]
-            if token.startswith('"') and token[1:-1] in file_pairs:
-                return '"' + file_pairs[token[1:-1]] + '"'
-            return token
-        source = TOKENS.sub(replace, source)
-        # Names from these tables also feed the English model and command-line
-        # interfaces. Localize only their presentation in the UI files.
-        code_only = TOKENS.sub(lambda match: " " * len(match[0]), source)
-        positions = list(TABLES.finditer(code_only))
-        for match in reversed(positions):
-            if source[max(0, match.start() - 12):match.start()] == "ui_zh_label(":
-                continue
-            end = match.end()
-            depth = 1
-            while depth:
-                depth += (source[end] == "[") - (source[end] == "]")
-                end += 1
-            if source[end:].lstrip().startswith("="):
-                continue
-            source = source[:match.start()] + "ui_zh_label(" + source[match.start():end] + ")" + source[end:]
-        if '#include "ui_text.h"' not in source:
-            source = '#include "ui_text.h"\n' + source
-        if name == "render.c":
-            source = re.sub(r'"(?:S|ES)"', '""', source)
-        if file.read_text(encoding="utf-8") != source:
-            file.write_text(source, encoding="utf-8", newline="\n")
+def store_text(file, text):
+    if not file.exists() or file.read_text(encoding="utf-8") != text:
+        file.write_text(text, encoding="utf-8", newline="\n")
+
+
+def translate(source, pairs):
+    # Restrict replacement to complete C string literals in the UI units.
+    # Leave comments, identifiers, model vocabulary, names and unknown strings alone.
+    def replace(m):
+        token = m[0]
+        if token.startswith('"') and token[1:-1] in pairs:
+            return json.dumps(pairs[token[1:-1]], ensure_ascii=False)
+        return token
+    return TOKENS.sub(replace, source)
+
+
+def export_table(pairs, file):
+    # PR #34 uses strcmp order, including leading/trailing spaces.
+    lines = ['/* Generated from localization/zh_CN.tsv. UTF-8, sorted by English key. */',
+             '#include "lang.h"', 'static const lang_pair_t W[] = {']
+    for key, value in sorted(pairs.items()):
+        lines.append('    { %s, %s },' % (json.dumps(key), json.dumps(value, ensure_ascii=False)))
+    lines += ['};', 'const lang_table_t LANG_ZH_CN_TABLE = { W, (int)(sizeof W / sizeof *W) };']
+    store_text(file, '\n'.join(lines) + '\n')
+
+
+def generate(pairs, destination, full_font=False):
+    destination = destination.resolve()
+    common = ROOT / "common"
+    if destination in (common, ROOT) or common in destination.parents:
+        raise ValueError("Use a build directory outside common/")
+    destination.mkdir(parents=True, exist_ok=True)
+    wanted = set(range(32, 127))
+    def collect(text):
+        wanted.update(ord(c) for c in text if ord(c) >= 128)
+    for text in pairs.values():
+        collect(text)
+    for name in UI_FILES + ['ui_text.c', 'passport.c', '../firmware/main/main.c']:
+        text = (common / name).read_text(encoding='utf-8')
+        if name in UI_FILES:
+            text = translate(text, pairs)
+            store_text(destination / name, text)
+        for token in TOKENS.finditer(text):
+            if token[0].startswith('"'):
+                collect(token[0])
+    # Keep the full licensed glyph source in git, prune only the build copy.
+    font = (common / 'zh_font.c').read_text(encoding='utf-8')
+    row = re.compile(r'^    \{0x([0-9a-fA-F]+),.*\n', re.M)
+    available = {int(m[1], 16) for m in row.finditer(font)}
+    missing = wanted - available
+    if missing:
+        raise ValueError("Missing glyphs: " + ''.join(map(chr, sorted(missing))))
+    small = []
+    if not full_font:
+        for m in row.finditer(font):
+            if int(m[1], 16) not in wanted:
+                small.append(m[0].split('}, {', 1)[0] + '}},\n')
+        font = row.sub(lambda m: m[0] if int(m[1], 16) in wanted else '', font)
+    font += '\n#ifdef TANK_SZPI\nconst ui_small_glyph_t ui_small_glyphs[] = {\n'
+    font += ''.join(small) if small else '    {0, {0}},\n'
+    font += '};\nconst size_t ui_small_count = %d;\n#endif\n' % len(small)
+    store_text(destination / 'zh_font.c', font)
+    print(f"SZPI: {len(pairs)} translations, {len(available if full_font else wanted)} dual-size glyphs, {len(small)} small")
 
 
 def read_bdf(data, size, wanted):
@@ -166,7 +197,17 @@ def make_font(pairs, font_dir):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--font-dir", type=Path, default=ROOT / ".cache/fusion-pixel/2026.11.10")
+    parser.add_argument("--emit", type=Path, help="Generate translated UI files in the build directory")
+    parser.add_argument("--table", type=Path, help="Export the sorted lang_pair_t table for PR #34")
+    parser.add_argument("--full-font", action="store_true", help="Include GB2312 for arbitrary network names")
+    parser.add_argument("--refresh-font", action="store_true", help="Refresh the licensed source glyphs")
     arguments = parser.parse_args()
     translations = catalog()
-    make_font(translations, arguments.font_dir)
-    apply_catalog(translations)
+    if arguments.refresh_font:
+        make_font(translations, arguments.font_dir)
+    if arguments.table:
+        export_table(translations, arguments.table)
+    if arguments.emit:
+        generate(translations, arguments.emit, arguments.full_font)
+    if not (arguments.refresh_font or arguments.table or arguments.emit):
+        print(f"Checked {len(translations)} translations.")

@@ -1,8 +1,8 @@
 # Pocket Tank · 立创实战派 ESP32-S3
 
-本工程基于 mediacutlet/pocket-tank 的 `952ef4d`，对应上游 v0.4.1 alpha，目标开发板为立创实战派 ESP32-S3 N16R8，开发环境为 ESP-IDF 6.0.2。
+本工程基于 mediacutlet/pocket-tank 的 `0436a5f`，对应上游 v0.4.5 alpha，目标开发板为立创实战派 ESP32-S3 N16R8，开发环境为 ESP-IDF 6.0.2。
 
-公共板卡资料位于 [父目录的资料库](../board-support/szpi-esp32s3/README.md)。上游授权和作者声明保存在 [LICENSE](LICENSE) 与 [NOTICE](NOTICE)。
+上游授权和作者声明保存在 [LICENSE](LICENSE) 与 [NOTICE](NOTICE)。
 
 日常使用请阅读 [中文操作手册](docs/操作手册.md)。
 
@@ -15,6 +15,8 @@ python tools/idf_szpi.py build
 ```
 
 此入口读取本机 Espressif Installation Manager 的 `C:/Espressif/tools/eim_idf.json`，选用已注册的 v6.0.2，并校验实际版本。若注册表位于其他位置，可设置 `IDF_EIM_REGISTRY` 环境变量。入口直接读取 EIM 的环境值，适用于本机 PowerShell 启动失败的情况。
+
+实战派使用 ESP-IDF 6.0.2 自带的 I²C 主机驱动。上游针对 ESP-IDF 5.4.1 修改的驱动仅适用于其对应板型。实战派使用板载 USB 转串口连接 UART0。
 
 构建目录为 `firmware/build-szpi`，生成配置为 `firmware/sdkconfig.szpi.local`，默认配置按顺序加载 `sdkconfig.defaults` 和 `sdkconfig.szpi`。模型已经随上游仓库下载，文件为 `model/out/model_q4.bin`，大小为 7,557,640 字节。
 
@@ -44,7 +46,7 @@ python tools/idf_szpi.py -p COMx flash monitor
 python tools/idf_szpi.py -D PT_LCD_TEST=ON -p COMx app-flash
 ```
 
-普通命令会选择鱼缸应用，恢复时执行 `python tools/idf_szpi.py -p COMx app-flash`。本板调试命令通过 CH340K 所连接的 UART0 接收，例如 `state`、`snd off`、`touch log on`。完整首次烧录使用前面的 `flash` 命令。
+普通命令会选择鱼缸应用，恢复时执行 `python tools/idf_szpi.py -p COMx app-flash`。本板调试命令通过 CH340K 所连接的 UART0 接收，例如 `state`、`snd off`、`touch log on`。串口命令 `lcdshot` 输出 320×240 帧缓冲采样，每行按连续同色像素编码。采样不包含面板本身的颜色、方向或触摸信息。完整首次烧录使用前面的 `flash` 命令。
 
 ## 板级适配
 
@@ -57,7 +59,7 @@ python tools/idf_szpi.py -D PT_LCD_TEST=ON -p COMx app-flash
 - 本板采用 480×360 的 4:3 场景坐标，文字和鱼体使用 320×240 原生像素栅格绘制。触摸按同一映射转换，页面采用 448×360 布局并居中。
 - 本板新鱼缸最多养 3 条鱼，初始为 2 条。鱼体增加平滑轮廓、渐变光照、鳍条、鳃盖、眼睛高光与胸鳍摆动，实际游动的鱼放大约 35%。
 - 本板使用双 DMA 条带缓冲，帧率目标为 30 FPS。转向使用角速度限制与头部阻尼过渡，靠近侧边玻璃时提前减速。日常高频性能日志默认关闭，可用 `fps reset` 和 `fps` 查看实际帧间隔。
-- 中文界面使用 Fusion Pixel 像素字库，覆盖界面文案及常用 GB2312 汉字。字体和上游授权位于 `assets/fonts/fusion-pixel/`。翻译目录为 `localization/zh_CN.tsv`，字库及文案由 `tools/localize_ui.py` 生成。鱼缸库、海马状态、系统家园名称及版本信息已补齐中文。默认鱼缸名称在显示时汉化，自定义鱼名与鱼缸名沿用存档，命名输入使用字母滚轮。
+- 中文界面使用 Fusion Pixel 像素字库，覆盖界面文案及常用 GB2312 汉字。字体和上游授权位于 `assets/fonts/fusion-pixel/`。[翻译目录及检查方法](localization/README.md) 说明了构建时如何生成界面和字库。鱼缸库、海马状态、系统家园名称及版本信息已补齐中文。默认鱼缸名称在显示时汉化，自定义鱼名与鱼缸名沿用存档，命名输入使用字母滚轮。
 - 本板电源为 USB 供电，硬件没有上游使用的 AXP2101 和 PCF85063。上游端口在芯片缺席时返回缺席状态，BOOT/GPIO0 承担休眠控制，软件保留 NVS 存档和 ESP32 时钟路径。
 
 IDF 6.0 的内置 `json` 组件已迁移到组件管理器中的 `espressif/cjson`。SHA-256 使用 PSA Crypto，异步 DMA 配置使用 `dma_burst_size`，ESP-NOW 发送回调使用新的发送信息结构。组件版本已记录在 `firmware/dependencies.lock`。板卡具有独立固件标识，上游发布的 Waveshare 镜像与本板硬件配置不同，后续更新请继续构建本工程的 `szpi-s3` 镜像。

@@ -1,0 +1,2 @@
+# Empty English articles have an intentionally empty second field.
+zh_CN.tsv text eol=lf whitespace=-blank-at-eol

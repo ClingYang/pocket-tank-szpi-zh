@@ -13,6 +13,7 @@
 static void begin(bat_t *b, int64_t now, int pct, bool pw) {
     bat_hist_t *h = &b->h;
     h->since_unix = now; h->since_pct = (int16_t)pct; h->on_power = pw;
+    h->since_owed = b->owed && now > 0;
     h->awake_s = 0; h->drop_pct = 0;
     b->low = -1; b->dirty = true;
 }
@@ -34,6 +35,35 @@ void battery_init(bat_t *b, const bat_hist_t *saved) {
 }
 
 void battery_woke(bat_t *b) { b->low = -1; }
+
+void battery_clock_owed(bat_t *b, bool owed) { b->owed = owed; }
+void battery_clock_moved(bat_t *b, int64_t delta_s, int how) {
+    bat_hist_t *h = &b->h;
+    if (!delta_s) return;
+    if (b->chg_pct >= 0 && b->chg_unix > 0) b->chg_unix += delta_s;
+    if (h->since_unix > 0 && (how == BAT_CLOCK_REBASE || h->since_owed)) {
+        h->since_unix += delta_s;
+        if (h->since_unix < 1) h->since_unix = 1;           /* (0 means never seen) */
+        b->dirty = true;
+    }
+    if (how != BAT_CLOCK_STEP && h->since_owed) { h->since_owed = 0; b->dirty = true; }   /* paid, or the clock is another clock now: the stamp is on it */
+}
+void battery_clock_unknown(bat_t *b) {
+    bat_hist_t *h = &b->h;
+    if (!h->since_owed) return;
+    h->since_unix = 0; h->since_owed = 0; b->dirty = true;
+}
+
+void battery_clock_synced(bat_t *b, int64_t now, int64_t was) {
+    bat_hist_t *h = &b->h;
+    if (now > 0 && h->since_unix > now) {                   /* an edge never happens in the future: the clock it was stamped on ran ahead */
+        if (was > 0 && h->since_unix + (now - was) <= now) { battery_clock_moved(b, now - was, BAT_CLOCK_REBASE); return; }
+        h->since_unix = 0; h->since_owed = 0; b->dirty = true;   /* (it cannot be placed: no line until the next cable edge) */
+        return;
+    }
+    if (was > 0) battery_clock_moved(b, now - was, BAT_CLOCK_PAID);
+    else battery_clock_unknown(b);
+}
 
 int battery_tick(bat_t *b, int64_t now, float dt, int pct, int state) {
     if (pct < 0 || pct > 100) return 0;
@@ -72,6 +102,8 @@ int battery_tick(bat_t *b, int64_t now, float dt, int pct, int state) {
     return edge;
 }
 
+bool battery_save_short(bool reading_ok, int state, bool staged) { return reading_ok && !staged && state == BAT_ON_BATTERY; }
+
 bool battery_take_save(bat_t *b) { bool d = b->dirty; b->dirty = false; if (d) b->save_s = 0; return d; }
 
 static int round5(float m) { int v = (int)(m + 2.5f) / 5 * 5; return v < 0 ? 0 : v; }
@@ -107,12 +139,12 @@ void battery_info(const bat_t *b, int64_t now, int pct, int mv, int state, bat_i
 
 void battery_fmt_dur(char *buf, int n, int min) {
     if (min < 0) snprintf(buf, n, "-");
-    else if (min < 60) snprintf(buf, n, "%d分", min);
+    else if (min < 60) snprintf(buf, n, "%dM", min);
     else if (min < 24 * 60) {
-        if (min % 60) snprintf(buf, n, "%d时%d分", min / 60, min % 60);
-        else snprintf(buf, n, "%d时", min / 60);
+        if (min % 60) snprintf(buf, n, "%dH %dM", min / 60, min % 60);
+        else snprintf(buf, n, "%dH", min / 60);
     } else {
         int d = min / 1440, hh = min % 1440 / 60;
-        if (hh) snprintf(buf, n, "%d天%d时", d, hh); else snprintf(buf, n, "%d天", d);
+        if (hh) snprintf(buf, n, "%dD %dH", d, hh); else snprintf(buf, n, "%dD", d);
     }
 }
